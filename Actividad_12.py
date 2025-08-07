@@ -68,7 +68,25 @@ while opcion != "5":
                     print(f"{buscar_nombre} entregó {resultado["paquetes"]} en la zona {resultado['zona']}")
                 else:
                     print("No se encontró ningún repartidor con ese nombre")
-
+            case "4":
+                if not repartidores:
+                    print("No hay repartidores para mostrar estadísticas")
+                    continue
+                total_paquetes = sum([datos['paquetes'] for datos in repartidores.values()])
+                promedio = total_paquetes / len(repartidores)
+                max_paquetes = max([datos['paquetes'] for datos in repartidores.values()])
+                min_paquetes = min([datos['paquetes'] for datos in repartidores.values()])
+                mayor_repartidor = [nombre for nombre, datos in repartidores.items() if datos["paquetes"] == max_paquetes]
+                menor_repartidor = [nombre for nombre, datos in repartidores.items() if datos["paquetes"] == min_paquetes]
+                print("\nESTADÍSTICAS:")
+                print(f"Total de paquetes entregados: {total_paquetes}")
+                print(f"Promedio de paquetes entregados: {promedio:.2f}")
+                print(f"Repartidor(es) con más entregas: ): {', '.join(mayor_repartidor)}")
+                print(f"Repartidor(es) con menos entrgar: ): {', '.join(menor_repartidor)}")
+            case "5":
+                print("Saliendo..")
+            case __:
+                print("Opcion no disponible")
 
     except Exception as e:
         print(f"Ha ocurrido un error: {e}")
