@@ -2,14 +2,15 @@ def ranking(repartidores):
     if len(repartidores) <= 1:
         return repartidores
     pivote = repartidores[0]
-    menores = [x for x in repartidores if x < pivote]
-    iguales = [x for x in repartidores if x == pivote]
-    mayores = [x for x in repartidores if x > pivote]
+    menores = [x for x in repartidores[1:] if x[1]["paquetes"] < pivote[1]["paquetes"]]
+    iguales = [x for x in repartidores[1:] if x[1]["paquetes"] == pivote[1]["paquetes"]]
+    mayores = [x for x in repartidores[1:] if x[1]["paquetes"] > pivote[1]["paquetes"]]
     return ranking(mayores) + iguales + ranking(menores)
+
 def buscar(repartidores, buscar):
-    for repartidor in repartidores:
-        if repartidor == buscar:
-            return repartidor
+    for clave in repartidores:
+        if clave.lower() == buscar.lower():
+            return repartidores[clave]
     return None
 
 repartidores = {}
@@ -52,14 +53,22 @@ while opcion != "5":
                 print("Repartidores registrados:")
                 for repartidor, datos in repartidores.items():
                     print(f"\nNombre : {repartidor}\tPaquetes: {datos['paquetes']}\tZona: {datos['zona']}")
-                ranking = ranking(list(repartidores.items()))
-                for repartidor, datos in ranking.items():
-                    print(f"\nNombre : {repartidor}\tPaquetes: {datos['paquetes']}\tZona: {datos['zona']}")
+
+                ordenar = ranking(list(repartidores.items()))
+                print("\nRANKING de repartidores:")
+                for nombre, datos in ordenar:
+                    print(f"\nNombre : {nombre}\tPaquetes: {datos['paquetes']}\tZona: {datos['zona']}")
             case "3":
                 if not repartidores:
                     print("No hay repartidores registrados")
                     continue
-                buscar = input("Nombre del repartidor que desea buscar: ")
+                buscar_nombre = input("Nombre del repartidor que desea buscar: ")
+                resultado = buscar(repartidores, buscar_nombre)
+                if resultado:
+                    print(f"{buscar_nombre} entregó {resultado["paquetes"]} en la zona {resultado['zona']}")
+                else:
+                    print("No se encontró ningún repartidor con ese nombre")
+
 
     except Exception as e:
         print(f"Ha ocurrido un error: {e}")
